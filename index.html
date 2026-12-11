@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>w0nder mods — Grand Theft Auto V: VI Edition</title>
+  <link rel="icon" type="image/png" href="w0nder_vice.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="top-strip" data-i18n="top">
+    GRAND THEFT AUTO V: VI EDITION • TRAILER 1 УЖЕ ВЫШЕЛ • РЕЛИЗ 19 ЯНВАРЯ 2027
+  </div>
+
+  <header>
+    <a href="#" class="brand">
+      <img src="w0nder_vice.png" alt="w0nder mods" />
+      <span>w0nder mods</span>
+    </a>
+
+    <div class="hright">
+      <select id="regionSelect" class="rsel" title="Регион для таймера">
+        <option value="+10:00">Владивосток (UTC+10)</option>
+        <option value="+03:00">Москва (UTC+3)</option>
+        <option value="+00:00">Лондон (UTC+0)</option>
+        <option value="-05:00">Нью-Йорк (UTC-5)</option>
+      </select>
+      <a href="#featured" class="buy-pill" data-i18n="buy">19 Января 2027</a>
+      <button class="r-burger" id="openDrawer" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="dover" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer">
+    <div>
+      <div class="dtop">
+        <div class="brand"><img src="w0nder_vice.png" alt="logo" /><span>w0nder mods</span></div>
+        <button class="dclose" id="closeDrawer">✕</button>
+      </div>
+      <div class="dlinks">
+        <a href="#hero" onclick="toggleDrawer(false)" data-i18n="m_home">ГЛАВНАЯ</a>
+        <a href="#videos" onclick="toggleDrawer(false)"><span data-i18n="m_watch">ТРЕЙЛЕРЫ</span> <span>›</span></a>
+        <a href="#featured" onclick="toggleDrawer(false)" data-i18n="m_feat">МОДЫ И СБОРКИ</a>
+        <a href="#city" onclick="toggleDrawer(false)"><span data-i18n="m_city">ГОРОД И ГЕРОИ</span> <span>›</span></a>
+        <a href="#studios" onclick="toggleDrawer(false)"><span data-i18n="m_stud">ПОДРАЗДЕЛЕНИЯ</span> <span>›</span></a>
+        <a href="#newswire" onclick="toggleDrawer(false)" data-i18n="m_news">НОВОСТИ</a>
+      </div>
+    </div>
+
+    <div>
+      <button class="lang-btn" id="toggleLangList">🌐 <span id="currentLangLabel">Русский</span> <span>⌄</span></button>
+      <div class="lang-list" id="langList">
+        <div class="lang-item active" data-code="ru" onclick="setLang('ru','Русский')"><span>Русский</span><span>●</span></div>
+        <div class="lang-item" data-code="en" onclick="setLang('en','English')"><span>English</span><span>○</span></div>
+        <div class="lang-item" data-code="de" onclick="setLang('de','Deutsch')"><span>Deutsch</span><span>○</span></div>
+        <div class="lang-item" data-code="es" onclick="setLang('es','Español')"><span>Español</span><span>○</span></div>
+        <div class="lang-item" data-code="esla" onclick="setLang('esla','Español Latinoamérica')"><span>Español Latinoamérica</span><span>○</span></div>
+        <div class="lang-item" data-code="fr" onclick="setLang('fr','Français')"><span>Français</span><span>○</span></div>
+        <div class="lang-item" data-code="it" onclick="setLang('it','Italiano')"><span>Italiano</span><span>○</span></div>
+        <div class="lang-item" data-code="ja" onclick="setLang('ja','日本語')"><span>日本語</span><span>○</span></div>
+        <div class="lang-item" data-code="ko" onclick="setLang('ko','한국어')"><span>한국어</span><span>○</span></div>
+        <div class="lang-item" data-code="pl" onclick="setLang('pl','Polski')"><span>Polski</span><span>○</span></div>
+        <div class="lang-item" data-code="pt" onclick="setLang('pt','Português do Brasil')"><span>Português do Brasil</span><span>○</span></div>
+        <div class="lang-item" data-code="zht" onclick="setLang('zht','繁體中文')"><span>繁體中文</span><span>○</span></div>
+        <div class="lang-item" data-code="zhs" onclick="setLang('zhs','简体中文')"><span>简体中文</span><span>○</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="hero-stage" id="hero">
+    <div class="hero-cover-frame">
+      <img src="GTA_V_VI_Edition_Cover (2).png" alt="GTA V: VI Edition Cover" />
+    </div>
+    <div class="hero-bottom-bar">
+      <div style="text-align:left;">
+        <div class="rf" style="font-size:24px;" data-i18n="avail">ВЫХОД 19 ЯНВАРЯ 2027</div>
+        <div style="font-size:12px;color:var(--mut);font-weight:700;" data-i18n="sub">ДОБРО ПОЖАЛОВАТЬ В ВАЙС-СИТИ И ЛОС-САНТОС</div>
+      </div>
+      <div class="countdown-pill">
+        <span data-i18n="till">ДО РЕЛИЗА:</span> <span id="countdownText">...</span>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:var(--mut);">PC • 4GB VRAM READY</div>
+    </div>
+  </div>
+
+  <div class="logo-reveal-band">
+    <img src="GTA V - VI EDITION.png" alt="GTA V VI Edition Logo" />
+  </div>
+  <section id="videos">
+    <div class="rvban" onclick="openVideo('')" style="cursor:pointer;">
+      <img src="Без названия (1).png" alt="An Extended Look" />
+      <div class="rvov">
+        <div style="font-size:11px;font-weight:800;letter-spacing:2px;" data-i18n="watch">СМОТРЕТЬ</div>
+        <h2 style="font-size:clamp(32px,4.5vw,52px);line-height:1;">AN EXTENDED LOOK</h2>
+        <button type="button" class="bw">▶ Play</button>
+      </div>
+    </div>
+    <div class="rgrid">
+      <div class="rcard" onclick="openVideo('')" style="cursor:pointer;">
+        <img src="Без названия (2).png" alt="Out Now" />
+        <div class="rplay">▶</div>
+        <div class="rbot"><div style="font-size:11px;font-weight:800;" data-i18n="watch">СМОТРЕТЬ</div><h3 style="font-size:26px;">OUT NOW</h3></div>
+      </div>
+      <div class="rcard" onclick="openVideo('')" style="cursor:pointer;">
+        <img src="1 (3).png" alt="Trailer 2" />
+        <div class="rplay">▶</div>
+        <div class="rbot"><div style="font-size:11px;font-weight:800;" data-i18n="watch">СМОТРЕТЬ</div><h3 style="font-size:26px;">TRAILER 2</h3></div>
+      </div>
+      <div class="rcard" onclick="openVideo('_afw4g7SM8I')" style="cursor:pointer;">
+        <img src="1 (2).png" alt="Trailer 1" />
+        <div class="rplay">▶</div>
+        <div class="rbot"><div style="font-size:11px;font-weight:800;" data-i18n="watch">СМОТРЕТЬ</div><h3 style="font-size:26px;">TRAILER 1</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="shead">
+      <h2 class="stitle" data-i18n="featured">FEATURED GAMES & MODS</h2>
+    </div>
+    <div class="glist" id="gamesList">
+      <div class="fsingle">
+        <div><img src="w0nder_cover_square.png" alt="VI Edition" /></div>
+        <div class="finfo">
+          <div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#ffeaa7;">VI EDITION • PC 4GB VRAM</div>
+          <h3 style="font-size:38px;line-height:1;">GRAND THEFT AUTO V: VI EDITION</h3>
+          <p style="color:#f3e5f5;font-size:15px;">Глобальная сборка в стиле Вайс-Сити и Leonida для GTA V Enhanced с оптимизацией под видеокарты 4 ГБ.</p>
+          <div class="btns">
+            <a href="#" class="bw">GOOGLE ДИСК</a>
+            <a href="#" class="bg">NEXUS MODS</a>
+            <a href="#" class="bg">GTA5-MODS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="city">
+    <div class="city-lead">
+      <h2 data-i18n="cityTitle">Лос-Сантос и Вайс-Сити.</h2>
+      <p data-i18n="cityDesc">
+        Майкл, Франклин и Тревор возвращаются в обновлённом мегаполисе с закатным освещением Leonida, новой физикой и оптимизацией под 4 ГБ видеопамяти.
+      </p>
+    </div>
+    <div class="cgrid">
+      <div class="ccard">
+        <img src="imtbr6p1i8ba1.png" alt="Майкл" />
+        <div style="padding:20px;">
+          <div style="font-size:11px;color:#00e5ff;font-weight:800;">МАЙКЛ ДЕ САНТА</div>
+          <h4 style="font-size:20px;margin:4px 0;">ПРОФЕССИОНАЛЬНЫЙ ГРАБИТЕЛЬ</h4>
+          <p style="font-size:13px;color:var(--mut);">Бывший грабитель банков в роскошном особняке Рокфорд-Хиллз.</p>
+        </div>
+      </div>
+      <div class="ccard">
+        <img src="pm4n5rvu91dc1.png" alt="Франклин" />
+        <div style="padding:20px;">
+          <div style="font-size:11px;color:#ff8c37;font-weight:800;">ФРАНКЛИН КЛИНТОН</div>
+          <h4 style="font-size:20px;margin:4px 0;">УЛИЧНЫЙ ГОНЩИК</h4>
+          <p style="font-size:13px;color:var(--mut);">Талантливый водитель из Южного Лос-Сантоса.</p>
+        </div>
+      </div>
+      <div class="ccard">
+        <img src="tec07533guja1.png" alt="Тревор" />
+        <div style="padding:20px;">
+          <div style="font-size:11px;color:var(--pink);font-weight:800;">ТРЕВОР ФИЛИПС</div>
+          <h4 style="font-size:20px;margin:4px 0;">КОНТРАБАНДИСТ ИЗ ОКРУГА БЛЭЙН</h4>
+          <p style="font-size:13px;color:var(--mut);">Бывший военный пилот и старый подельник Майкла.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="studios">
+    <div class="shead"><h2 class="stitle" data-i18n="studios">ПОДРАЗДЕЛЕНИЯ</h2></div>
+    <div class="sgrid">
+      <div class="scard">
+        <div>
+          <div class="shdr"><img src="w0nder_vice.png" alt="w0nder mods" /><div><b>w0nder mods</b><div style="font-size:11px;color:#ff8c37;font-weight:800;">ГОЛОВНАЯ СТУДИЯ</div></div></div>
+          <p style="font-size:13px;color:var(--mut);margin-top:10px;">Финальные релизы, объединение проектов и выпуск главных сборок.</p>
+        </div>
+        <div class="slinks"><a href="https://t.me" target="_blank" class="sbtn">Telegram</a><a href="https://youtube.com" target="_blank" class="sbtn">YouTube</a></div>
+      </div>
+      <div class="scard">
+        <div>
+          <div class="shdr"><img src="w0nder_north.png" alt="w0nder North" /><div><b>w0nder North</b><div style="font-size:11px;color:#38bdf8;font-weight:800;">ОСНОВНОЙ ГЕЙМПЛЕЙ GTA</div></div></div>
+          <p style="font-size:13px;color:var(--mut);margin-top:10px;">Разработка главных механик, перенос фишек из GTA VI и расширение локаций.</p>
+        </div>
+        <div class="slinks"><a href="https://t.me" target="_blank" class="sbtn">Telegram</a><a href="https://youtube.com" target="_blank" class="sbtn">YouTube</a></div>
+      </div>
+      <div class="scard">
+        <div>
+          <div class="shdr"><img src="w0nder_rdr.png" alt="w0nder San Diego" /><div><b>w0nder San Diego</b><div style="font-size:11px;color:#f87171;font-weight:800;">ГРАФИКА И ОПТИМИЗАЦИЯ</div></div></div>
+          <p style="font-size:13px;color:var(--mut);margin-top:10px;">Техническая база, оптимизация под 4 ГБ VRAM и работа над будущими проектами.</p>
+        </div>
+        <div class="slinks"><a href="https://t.me" target="_blank" class="sbtn">Telegram</a><a href="https://youtube.com" target="_blank" class="sbtn">YouTube</a></div>
+      </div>
+      <div class="scard">
+        <div>
+          <div class="shdr"><img src="w0nder_leeds.png" alt="w0nder Leeds" /><div><b>w0nder Leeds</b><div style="font-size:11px;color:#4ade80;font-weight:800;">ДРУГИЕ ИГРЫ</div></div></div>
+          <p style="font-size:13px;color:var(--mut);margin-top:10px;">Сборки и моды для любых других игр, не привязанных к одной студии.</p>
+        </div>
+        <div class="slinks"><a href="https://t.me" target="_blank" class="sbtn">Telegram</a><a href="https://youtube.com" target="_blank" class="sbtn">YouTube</a></div>
+      </div>
+      <div class="scard">
+        <div>
+          <div class="shdr"><img src="w0nder_india.png" alt="w0nder India" /><div><b>w0nder India</b><div style="font-size:11px;color:#c084fc;font-weight:800;">АРТЫ И ТИЗЕРЫ</div></div></div>
+          <p style="font-size:13px;color:var(--mut);margin-top:10px;">Арты и подсказки о том, над чем мы работаем дальше.</p>
+        </div>
+        <div class="slinks"><a href="https://t.me" target="_blank" class="sbtn">Telegram</a><a href="https://youtube.com" target="_blank" class="sbtn">YouTube</a></div>
+      </div>
+    </div>
+
+    <div class="ishow" id="india-gallery">
+      <div>
+        <h3 style="font-size:22px;color:#d8b4fe;">W0NDER INDIA — АРТЫ</h3>
+        <p style="font-size:13px;color:#b8a8d8;">Эксклюзивные арты и скрытые подсказки о будущих проектах студии...</p>
+      </div>
+      <div class="iarts" id="indiaArtsGrid">
+        <div class="acard"><img src="1 (4).png" alt="Арт 1" /><div style="padding:10px;font-size:12px;">Арт: Неоновый закат Вайс-Сити</div></div>
+        <div class="acard"><img src="1 (5).png" alt="Арт 2" /><div style="padding:10px;font-size:12px;">Арт: Мокрый асфальт и отражения</div></div>
+        <div class="acard"><img src="1 (6).png" alt="Арт 3" /><div style="padding:10px;font-size:12px;">Подсказка #1: Следующий проект уже в разработке</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newswire">
+    <div class="shead"><h2 class="stitle" data-i18n="news">NEWSWIRE</h2></div>
+    <div class="ngrid" id="newsGrid">
+      <div class="ncard">
+        <img src="w0nder_cover_square.png" alt="Новость 1" />
+        <div style="padding:20px;">
+          <h4 style="font-size:18px;margin-bottom:8px;">Глобальная сборка GTA V: VI Edition выходит 19 Января 2027</h4>
+          <span style="font-size:12px;color:var(--mut);">19 Января 2027</span>
+        </div>
+      </div>
+      <div class="ncard">
+        <img src="1 (7).png" alt="Новость 2" />
+        <div style="padding:20px;">
+          <h4 style="font-size:18px;margin-bottom:8px;">Оптимизация под видеокарты 4 ГБ VRAM (GTX 1050 Ti / RX 570)</h4>
+          <span style="font-size:12px;color:var(--mut);">Стабильные 30–60 FPS</span>
+        </div>
+      </div>
+      <div class="ncard" onclick="openVideo('_afw4g7SM8I')" style="cursor:pointer;">
+        <img src="1 (9).png" alt="Новость 3" />
+        <div style="padding:20px;">
+          <h4 style="font-size:18px;margin-bottom:8px;">Первый официальный трейлер Trailer 1 уже доступен к просмотру</h4>
+          <span style="font-size:12px;color:var(--mut);">Смотреть прямо сейчас ▶</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="GTA V - VI EDITION.png" alt="VI Edition" style="max-width:190px;" />
+    <div class="prop-box">
+      <b class="rf" style="font-size:15px;">GET W0NDER PROPAGANDA</b>
+      <span style="max-width:440px;text-align:left;">Получайте свежие анонсы сборок, трейлеры и эксклюзивные моды от студии w0nder mods.</span>
+    </div>
+    <div class="fsoc">
+      <a href="https://youtube.com" target="_blank">YouTube</a>
+      <a href="https://t.me" target="_blank">Telegram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Nexus Mods</a>
+      <a href="#">GTA5-Mods</a>
+    </div>
+    <p>w0nder mods • w0nder North • w0nder San Diego • w0nder Leeds • w0nder India • MMXXVI–MMXXVII</p>
+    <p style="opacity:0.5;">w0nder mods — независимый фанатский проект. Не связано с Rockstar Games и Take-Two Interactive.</p>
+  </footer>
+
+  <!-- Всплывающий плеер YouTube -->
+  <div id="ytModal" style="display:none;position:fixed;inset:0;background:rgba(10,10,18,0.92);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+    <div style="position:relative;width:100%;max-width:1024px;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.2);box-shadow:0 25px 70px rgba(0,0,0,0.85);">
+      <button onclick="closeVideo()" style="position:absolute;top:14px;right:14px;z-index:10;width:40px;height:40px;border-radius:50%;background:rgba(15,15,26,0.85);color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:18px;cursor:pointer;">✕</button>
+      <iframe id="ytFrame" width="100%" height="100%" src="" title="Trailer" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
